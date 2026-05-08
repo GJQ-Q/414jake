@@ -15,8 +15,23 @@
  * limitations under the License.
  *
 */
-
+const path = require('path');
 const PROJECT_DIR = process.env.PROJECT_DIR;
+const validateEnv = (dir) => {
+  const safePattern = /^[a-zA-Z0-9\s\-\_\/\.\\\:]+$/;
+  if (!dir || !safePattern.test(dir)) {
+    throw new Error(`Security Violation: Illegal PROJECT_DIR format.`);
+  }
+};
+
+try {
+  validateEnv(PROJECT_DIR);
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
+
+
 const JAKE_CMD = `${PROJECT_DIR}/bin/cli.js`;
 
 let assert = require('assert');
